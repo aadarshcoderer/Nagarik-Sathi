@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Complaint — Gunaso Sathi</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="civic-strip">
+    <div class="container civic-strip-inner">
+      <span class="civic-strip-tag">
+        <span class="civic-strip-dot" aria-hidden="true"></span>
+        Nagri​k Sathi • Complaint Status
+      </span>
+      <span>Complaint Status Service</span>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand" aria-label="Gunaso Sathi Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s-6-5.3-6-10.2A6 6 0 1 1 18 10.8C18 15.7 12 21 12 21z"></path>
+            <circle cx="12" cy="10.5" r="2.3" fill="#C82333" stroke="#FFFFFF" stroke-width="1.5"></circle>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-sub">Nagrik Sathi</span>
+          <span class="brand-name">Gunaso Sathi</span>
+          <span class="brand-tagline">See it • Report it • Solve it</span>
+        </span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="report.html" class="nav-link">Report Issue</a>
+        <a href="track.html" class="nav-link active">Track Complaint</a>
+        <a href="admin.html" class="nav-link">Admin</a>
+        <a href="report.html" class="nav-link nav-link-cta">Report Now</a>
+        <a href="login.html" class="nav-link nav-link-cta">Login / Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>Track Complaint Status</h1>
+      <p>Enter your complaint ID to inspect the current resolution progress for your submitted complaint.</p>
+    </div>
+  </section>
+
+  <main class="container" style="padding-bottom:3rem;">
+    <!-- Search Card -->
+    <section class="card track-search-card">
+      <div class="card-body">
+        <form id="track-search-form" novalidate>
+          <label for="complaint-id-input" class="form-label">Complaint Tracking ID</label>
+          <div class="search-row">
+            <input
+              type="text"
+              id="complaint-id-input"
+              class="form-control"
+              placeholder="e.g. GS-2026-0047"
+              autocomplete="off"
+            >
+            <button type="submit" class="btn btn-primary">Track Status</button>
+          </div>
+        </form>
+
+        <div class="quick-id-chips" id="quick-id-chips">
+          <span style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">हालका गुनासो:</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Not Found Alert -->
+    <div id="track-not-found" class="notice-box notice-warn" style="max-width:720px;margin:0 auto 1.5rem;display:none;">
+      <div>
+        <strong>Complaint ID not found.</strong>
+        Please verify the ID format (such as <span class="code-id">GS-2026-0047</span>) or select one of the available complaints below.
+      </div>
+    </div>
+
+    <!-- Active Complaint Detail + Timeline -->
+    <section id="track-result" class="track-result-wrap" style="display:none;" aria-live="polite">
+      <!-- Left: Complaint Details -->
+      <article class="card">
+        <div class="wizard-card-header">
+          <div>
+            <span class="code-id" id="detail-id">GS-2026-0047</span>
+            <h2 id="detail-title" style="font-size:1.15rem;color:var(--navy-800);margin:0.25rem 0 0;">Issue Title</h2>
+          </div>
+          <div id="detail-status-badge"></div>
+        </div>
+        <div class="card-body">
+          <img id="detail-photo" src="" alt="Reported civic issue photo" class="drawer-photo">
+
+          <dl class="review-dl">
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:0.75rem;">
+              <div>
+                <dt>Category</dt>
+                <dd id="detail-category">—</dd>
+              </div>
+              <div>
+                <dt>Severity</dt>
+                <dd id="detail-severity">—</dd>
+              </div>
+              <div>
+                <dt>Submitted Date</dt>
+                <dd id="detail-date">—</dd>
+              </div>
+              <div>
+                <dt>Assigned Department</dt>
+                <dd id="detail-department">—</dd>
+              </div>
+            </div>
+            <div>
+              <dt>Location</dt>
+              <dd id="detail-location">—</dd>
+            </div>
+            <div>
+              <dt>Complaint Description</dt>
+              <dd id="detail-description">—</dd>
+            </div>
+            <div id="detail-note-wrap" style="display:none;">
+              <dt>Municipality Officer Note</dt>
+              <dd id="detail-note" style="background:var(--navy-50);padding:0.7rem;border-radius:var(--radius-sm);border-left:3px solid var(--navy-800);"></dd>
+            </div>
+          </dl>
+        </div>
+      </article>
+
+      <!-- Right: Status Timeline -->
+      <aside class="card">
+        <div class="wizard-card-header">
+          <h2 class="wizard-card-title">Resolution Timeline</h2>
+          <span style="font-size:0.76rem;color:var(--text-muted);" id="detail-updated">Updated recently</span>
+        </div>
+        <div class="card-body">
+          <ol class="timeline" id="detail-timeline">
+            <!-- Populated by script -->
+          </ol>
+
+          <div class="notice-box" style="margin-top:1.5rem;">
+            <div>
+              <strong>अवस्था अपडेट:</strong> प्रशासकीय कर्मचारीले गुनासोको विभाग तथा स्थिति अपडेट गर्दा यहाँ स्वतः परिवर्तन देखिनेछ।
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Directory of Available Demo & Submitted Complaints -->
+    <section class="card" style="max-width:960px;margin:0 auto;">
+      <div class="wizard-card-header">
+        <div>
+          <h2 class="wizard-card-title">Your Submitted Complaints</h2>
+          <p style="font-size:0.84rem;color:var(--text-secondary);margin:0.2rem 0 0;">
+            Select any ticket below to inspect its details and status timeline.
+          </p>
+        </div>
+        <a href="report.html" class="btn btn-sm btn-primary">+ Report New Issue</a>
+      </div>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Issue</th>
+              <th>Category</th>
+              <th>Ward / Area</th>
+              <th>Severity</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="track-directory-body">
+            <!-- Populated dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>Gunaso Sathi • See it • Report it • Solve it</span>
+        <span><a href="index.html" style="color:#BCCCDC;">Home</a> • <a href="report.html" style="color:#BCCCDC;">Report Issue</a> • <a href="admin.html" style="color:#BCCCDC;">Admin Dashboard</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="js/supabase-data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/real-track.js"></script>
+  <script src="js/i18n.js"></script>
+  <script type="text/plain" id="legacy-track-script">
+    (function () {
+      "use strict";
+
+      var input = document.getElementById("complaint-id-input");
+      var form = document.getElementById("track-search-form");
+      var chipsWrap = document.getElementById("quick-id-chips");
+      var notFoundEl = document.getElementById("track-not-found");
+      var resultWrap = document.getElementById("track-result");
+      var dirBody = document.getElementById("track-directory-body");
+
+      function buildTimeline(complaint) {
+        /* Map 4 statuses onto 5 clear citizen-facing milestones */
+        var currentStatus = complaint.status || "Pending";
+        var activeIndex = 1; // 0: Submitted, 1: Reviewed, 2: Assigned, 3: In Progress, 4: Resolved
+        if (currentStatus === "Pending") activeIndex = 1;
+        else if (currentStatus === "Assigned") activeIndex = 2;
+        else if (currentStatus === "In Progress") activeIndex = 3;
+        else if (currentStatus === "Resolved") activeIndex = 4;
+
+        var steps = [
+          {
+            label: "Submitted",
+            note: "Complaint logged on " + GunasoUI.formatDate(complaint.submittedAt)
+          },
+          {
+            label: "Reviewed",
+            note: currentStatus === "Pending"
+              ? "Awaiting municipal desk review and department routing."
+              : "Verified by municipality grievance desk."
+          },
+          {
+            label: "Assigned",
+            note: complaint.department && complaint.department !== "Unassigned"
+              ? "Assigned to " + complaint.department + " department."
+              : "Pending department assignment."
+          },
+          {
+            label: "In Progress",
+            note: activeIndex >= 3
+              ? "Field team dispatched for inspection and repair."
+              : "Scheduled after assignment."
+          },
+          {
+            label: "Resolved",
+            note: activeIndex === 4
+              ? (complaint.resolutionNote || "Marked as resolved by municipality officer.")
+              : "Awaiting completion confirmation."
+          }
+        ];
+
+        return steps
+          .map(function (step, idx) {
+            var state = "upcoming";
+            var symbol = "○";
+            if (currentStatus === "Resolved" || idx < activeIndex) {
+              state = "completed";
+              symbol = "✓";
+            } else if (idx === activeIndex) {
+              state = "current";
+              symbol = "●";
+            }
+
+            return (
+              '<li class="timeline-step ' + state + '">' +
+              '<span class="timeline-marker" aria-hidden="true">' + symbol + "</span>" +
+              '<div class="timeline-title">' + GunasoUI.escapeHtml(step.label) + "</div>" +
+              '<div class="timeline-note">' + GunasoUI.escapeHtml(step.note) + "</div>" +
+              "</li>"
+            );
+          })
+          .join("");
+      }
+
+      function renderComplaint(id) {
+        var complaint = GunasoData.getComplaintById(id);
+        if (!complaint) {
+          resultWrap.style.display = "none";
+          notFoundEl.style.display = "flex";
+          return;
+        }
+
+        notFoundEl.style.display = "none";
+        resultWrap.style.display = "grid";
+
+        document.getElementById("detail-id").textContent = complaint.id;
+        document.getElementById("detail-title").textContent = complaint.title || complaint.category;
+        document.getElementById("detail-status-badge").innerHTML = GunasoUI.statusBadgeHtml(complaint.status);
+        document.getElementById("detail-photo").src = complaint.photo || GunasoData.SAMPLE_PHOTOS.road;
+        document.getElementById("detail-category").textContent = complaint.category;
+        document.getElementById("detail-severity").innerHTML = GunasoUI.severityBadgeHtml(complaint.severity);
+        document.getElementById("detail-date").textContent = GunasoUI.formatDateTime(complaint.submittedAt);
+        document.getElementById("detail-department").textContent = complaint.department || "Unassigned";
+
+        var loc = complaint.location || {};
+        document.getElementById("detail-location").textContent =
+          (loc.address || "Municipality Area") +
+          (loc.lat && loc.lng ? " (" + Number(loc.lat).toFixed(4) + "° N, " + Number(loc.lng).toFixed(4) + "° E)" : "");
+
+        document.getElementById("detail-description").textContent = complaint.description;
+        document.getElementById("detail-updated").textContent = "Updated " + GunasoUI.formatDate(complaint.updatedAt || complaint.submittedAt);
+
+        var noteWrap = document.getElementById("detail-note-wrap");
+        if (complaint.resolutionNote) {
+          noteWrap.style.display = "block";
+          document.getElementById("detail-note").textContent = complaint.resolutionNote;
+        } else {
+          noteWrap.style.display = "none";
+        }
+
+        document.getElementById("detail-timeline").innerHTML = buildTimeline(complaint);
+      }
+
+      function renderChipsAndDirectory() {
+        var all = GunasoData.getAllComplaints();
+
+        /* Render up to 5 quick ID chips */
+        var labelSpan = chipsWrap.querySelector("span");
+        chipsWrap.innerHTML = "";
+        chipsWrap.appendChild(labelSpan);
+
+        all.slice(0, 5).forEach(function (c) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quick-id-chip";
+          btn.textContent = c.id + (c.isDemo ? "" : " (Yours)");
+          btn.addEventListener("click", function () {
+            input.value = c.id;
+            renderComplaint(c.id);
+            resultWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+          chipsWrap.appendChild(btn);
+        });
+
+        /* Directory table */
+        dirBody.innerHTML = all
+          .map(function (c) {
+            var sourceTag = c.isDemo
+              ? '<span style="font-size:0.7rem;color:var(--text-muted);margin-left:0.3rem;">(Demo)</span>'
+              : '<span style="font-size:0.7rem;color:var(--red-600);font-weight:700;margin-left:0.3rem;">(New)</span>';
+            return (
+              '<tr data-id="' + GunasoUI.escapeHtml(c.id) + '">' +
+              '<td><span class="code-id">' + GunasoUI.escapeHtml(c.id) + "</span>" + sourceTag + "</td>" +
+              "<td>" + GunasoUI.escapeHtml(c.title) + "</td>" +
+              "<td>" + GunasoUI.escapeHtml(c.category) + "</td>" +
+              "<td>" + GunasoUI.escapeHtml(c.location ? c.location.ward : "—") + "</td>" +
+              "<td>" + GunasoUI.severityBadgeHtml(c.severity) + "</td>" +
+              "<td>" + GunasoUI.statusBadgeHtml(c.status) + "</td>" +
+              '<td><button type="button" class="btn btn-sm btn-secondary track-row-btn" data-id="' + GunasoUI.escapeHtml(c.id) + '">Track</button></td>' +
+              "</tr>"
+            );
+          })
+          .join("");
+
+        dirBody.querySelectorAll("tr").forEach(function (row) {
+          row.addEventListener("click", function () {
+            var id = row.getAttribute("data-id");
+            input.value = id;
+            renderComplaint(id);
+            window.scrollTo({ top: 180, behavior: "smooth" });
+          });
+        });
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var id = input.value.trim();
+        if (!id) {
+          GunasoUI.showToast("Please enter a Complaint ID.");
+          return;
+        }
+        renderComplaint(id);
+      });
+
+      document.addEventListener("DOMContentLoaded", function () {
+        renderChipsAndDirectory();
+        var params = new URLSearchParams(window.location.search);
+        var queryId = params.get("id");
+        if (queryId) {
+          input.value = queryId;
+          renderComplaint(queryId);
+        } else {
+          var all = GunasoData.getAllComplaints();
+          if (all.length > 0) {
+            input.value = all[0].id;
+            renderComplaint(all[0].id);
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
